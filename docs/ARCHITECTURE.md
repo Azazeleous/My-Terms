@@ -29,3 +29,8 @@ The GAIA agent forwards only to the configured local MCP HTTP endpoint. NEXUS di
 ## Verification boundary
 
 Cloudflare control-plane inventory and bindings were inspected. Local syntax and HTTP HUD smoke checks are separate from device end-to-end validation. Device credentials, a local MCP HTTP endpoint, and a valid NEXUS enrollment code are required before physical pairing can be claimed.
+
+
+## Desktop and device runtime
+
+The Electron host runs a local node-pty shell and four independent BrowserWindow pages. Renderer code has no Node integration; the preload bridge exposes only terminal I/O, native directory grants, AI requests and relay operations. OpenAI or Gemini is selected through host environment variables. The device profiles are macOS/iTerm2, Samsung/Termux, ChromeOS/Crostini and Android TV/Fire TV. Source sync uses fast-forward-only Git updates, executable-bit repair for shebang scripts and SHA-256 inventory receipts.
