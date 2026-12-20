@@ -126,3 +126,5 @@ Cloudflare control-plane inventory and Worker bindings were inspected on 2026-12
 ## Provenance update
 
 The Architect / Nexus / Cryptic News LLC · The Nexus Generation: GaiaSSoul · TDOC-10140 through TDOC-10143.
+
+CI: GitHub Actions workflow .github/workflows/azazel-check.yml runs the Node 22 syntax, HUD script, and registry checks on pushes and pull requests to main.
