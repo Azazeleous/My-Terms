@@ -5,7 +5,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
 import {spawn} from "node:child_process";
-const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),"..");
+import {fileURLToPath} from "node:url";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const endpoints=[
  ["GAIA","https://gaia-genesis-device-relay.saytyarnornglorei.workers.dev/health"],
  ["NEXUS","https://nexus-penguin-relay-v1.saytyarnornglorei.workers.dev/v1/healthz"],
