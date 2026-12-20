@@ -6,6 +6,6 @@ $env:AZAZEL_DEVICE_PROFILE = "windows"
 $env:AZAZEL_SYNC_TIER = "device"
 $AE = "C:\NEXUS"
 New-Item -ItemType Directory -Force -Path "$AE\bin","$AE\autonomous","$AE\logs","$AE\downloads","$AE\system","$AE\docs","$AE\tmp","$AE\cloud\NexusDrive" | Out-Null
-git -C $Root status --short
+& "$Root\scripts\sync-sources.ps1" -Profile windows
 npm --prefix $Root install
 npm --prefix $Root start
