@@ -41,7 +41,7 @@ The following header is preserved verbatim from the supplied AZAZEL profile arti
 - `GET /v1/stdout?after=0&limit=100` — read stdout events after a cursor.
 - `GET /health` — public service health metadata; no secret or message data.
 
-Every write accepts JSON with a string `data` field and optional `node` and `metadata`. Message bodies are limited to 32,768 characters. Reads are cursor-based so disconnected clients can resume without losing queued messages.
+Every write accepts JSON with a string `data` field and optional `node` and `metadata`. Message bodies are limited to 32,768 characters. Reads are cursor-based; the Node.js client persists its receive cursor locally and resumes from that position while events remain within the seven-day retention window.
 
 ### Node.js client
 
