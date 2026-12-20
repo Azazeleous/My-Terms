@@ -73,3 +73,56 @@ The Architect / Nexus / Cryptic News LLC
 Project: The Nexus Generation: GaiaSSoul  
 Series: The Nexus of Gaia  
 TDOC: 10131 / 10132
+
+
+## AZAZEL HUD + GAIA / NEXUS relay integration
+
+The AZAZEL-motif HUD is served locally by terminal/azazel-terminal.mjs. It indexes connected and documented subsystems from library/registry.json and provides relay health plus a controlled terminal.
+
+| Connection | Deployed Worker | Role |
+|---|---|---|
+| GAIA device relay | gaia-genesis-device-relay | WebSocket device tunnel and authenticated MCP proxy |
+| NEXUS relay | nexus-penguin-relay-v1 | D1-backed enrollment, inbox, acknowledgements, heartbeat, replies |
+| AZAZEL stdio relay | azazel-stdio-relay | Durable Object-backed authenticated stdin/stdout |
+
+### Start the HUD
+
+    npm install
+    npm run check
+    node terminal/azazel-terminal.mjs
+
+Open http://127.0.0.1:8787. The server binds to loopback only. Commands are allowlisted: help, status, library, polyglot, send azazel, send nexus, and gaia mcp. It does not expose arbitrary shell execution or eval.
+
+### Connect device-side agents
+
+GAIA device node (Node.js 22+):
+
+    export GAIA_DEVICE_TOKEN="<DEVICE_TOKEN configured for the GAIA Worker>"
+    export GAIA_MCP_UPSTREAM="http://127.0.0.1:3000/mcp"
+    node bridge/gaia-device-agent.mjs
+
+The device agent forwards relay requests only to the explicitly configured local MCP HTTP endpoint. The GAIA Worker's /mcp caller separately authenticates with GAIA_CHATGPT_TOKEN.
+
+NEXUS device node (requires a valid one-time 32-character lowercase hex enrollment code):
+
+    export NEXUS_ENROLLMENT_CODE="<issued-enrollment-code>"
+    node bridge/nexus-device-agent.mjs
+
+The agent generates a device token, stores it in ~/.config/azazel/nexus-device.json with owner-only permissions, and then polls the inbox. Messages are displayed and acknowledged, never executed.
+
+AZAZEL stdio node:
+
+    export AZAZEL_TOKEN="<AZAZEL_TOKEN>"
+    node bridge/stdio-client.mjs
+
+### Polyglot library boundary
+
+library/registry.json indexes the known subsystems and their integration state. The polyglot command performs version-only probes for fixed known runtimes (Bash, Python, Node.js, PHP, Clang, Rust, and Go). The supplied T1595 polyglot remains a preserved source artifact and is not automatically executed.
+
+### Verification boundary
+
+Cloudflare control-plane inventory and Worker bindings were inspected on 2026-12-20. Local syntax and HUD smoke checks are separate from device end-to-end validation. Physical GAIA connectivity, a valid NEXUS enrollment code, credentials, and a running local MCP endpoint are still required before device pairing can be claimed.
+
+## Provenance update
+
+The Architect / Nexus / Cryptic News LLC · The Nexus Generation: GaiaSSoul · TDOC-10140 through TDOC-10143.
