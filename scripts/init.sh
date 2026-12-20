@@ -26,6 +26,6 @@ ln -sfn "$ROOT/completions/azazel.fish" "$HOME/.local/share/fish/vendor_completi
 if [[ "${AZAZEL_DEVICE_PROFILE:-desktop}" != termux && "${AZAZEL_INSTALL_DEPS:-1}" == 1 ]]; then npm install --prefix "$ROOT"; fi
 if [[ "${AZAZEL_INSTALL_SHELL_HOOK:-0}" == 1 ]]; then
  hook='[ -f "$HOME/Æ/profiles/azazel.sh" ] && source "$HOME/Æ/profiles/azazel.sh"'
- for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do touch "$rc"; grep -Fqx "$hook" "$rc" || printf '\\n%s\\n' "$hook" >> "$rc"; done
+ for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do touch "$rc"; grep -Fqx "$hook" "$rc" || printf '\n%s\n' "$hook" >> "$rc"; done
 fi
 echo "[AZAZEL§] initialized. Run: source $ROOT/profiles/azazel.sh"
