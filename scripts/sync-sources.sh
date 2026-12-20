@@ -25,7 +25,10 @@ while IFS='|' read -r repo branch tier; do
  find "$dest" -type f \( -name '*.sh' -o -name '*.bash' -o -name '*.fish' -o -name '*.py' \) -print0 | while IFS= read -r -d '' f; do
   head -n 1 "$f" | grep -q '^#!' && chmod u+x "$f" || true
  done
- echo "[LINK] $name @ $(git -C "$dest" rev-parse --short HEAD)"
+ mkdir -p "$AE/cloud/NexusDrive" "$AE/autonomous"
+  ln -sfn "$dest" "$AE/cloud/NexusDrive/$name"
+  if [[ -d "$dest/automator-hundreds/scripts" ]]; then ln -sfn "$dest/automator-hundreds/scripts" "$AE/autonomous/scriptures"; fi
+  echo "[LINK] $name @ $(git -C "$dest" rev-parse --short HEAD)"
 done < <(python3 - "$ROOT/library/source-manifest.json" <<'PY'
 import json,sys
 for x in json.load(open(sys.argv[1]))["sources"]:
