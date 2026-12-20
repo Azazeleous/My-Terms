@@ -1,13 +1,59 @@
 {
   "name": "azazel-gaia-nexus-terminal",
-  "version": "0.1.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
+  "description": "AZAZEL native polyglot terminal, browser, AI and relay host",
+  "main": "electron/main.mjs",
   "scripts": {
-    "start": "node terminal/azazel-terminal.mjs",
-    "check": "node --check terminal/azazel-terminal.mjs && node --check bridge/gaia-device-agent.mjs && node --check bridge/nexus-device-agent.mjs && node --check bridge/stdio-client.mjs && node scripts/check-hud.mjs"
+    "init": "bash scripts/init.sh",
+    "sync": "bash scripts/sync-sources.sh",
+    "start": "electron .",
+    "hud": "node terminal/azazel-terminal.mjs",
+    "check": "node --check electron/main.mjs && node --check electron/preload.mjs && node --check electron/ai-provider.mjs && node --check terminal/azazel-terminal.mjs && bash -n scripts/init.sh scripts/sync-sources.sh profiles/azazel.sh"
   },
   "dependencies": {
-    "ws": "^8.18.3"
+    "ws": "^8.18.3",
+    "@xterm/xterm": "^5.5.0",
+    "@xterm/addon-fit": "^0.10.0",
+    "node-pty": "^1.1.0"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.azazel.myterms",
+    "productName": "AZAZEL Terminal",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "terminal/**/*",
+      "hud/**/*",
+      "library/**/*",
+      "profiles/**/*",
+      "security/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
   }
 }
