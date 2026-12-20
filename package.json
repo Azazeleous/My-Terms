@@ -12,7 +12,11 @@
     "hud": "node terminal/azazel-terminal.mjs",
     "check": "node --check electron/main.mjs && node --check electron/preload.mjs && node --check electron/ai-provider.mjs && node --check terminal/azazel-cli.mjs && node --check terminal/azazel-terminal.mjs && node --check hud/electron-renderer.mjs && node --check security/defense-swarm.mjs && bash -n scripts/init.sh scripts/sync-sources.sh scripts/install-tools.sh scripts/sentinel.sh profiles/azazel.sh profiles/macbook.sh profiles/termux.sh profiles/chromeos.sh profiles/android-tv.sh",
     "postinstall": "electron-builder install-app-deps",
-    "defense": "node security/defense-swarm.mjs"
+    "defense": "node security/defense-swarm.mjs",
+    "build": "electron-builder",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "build:win": "electron-builder --win"
   },
   "dependencies": {
     "ws": "^8.18.3",
