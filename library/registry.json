@@ -1,7 +1,7 @@
 {
   "schema": "AZAZEL-LIBRARY/1.0",
   "profile": "AZAZEL",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "motif": "Kali Linux Dragon / sovereign polyglot",
   "modules": [
     {
@@ -264,6 +264,57 @@
         "code security",
         "integrity verification"
       ]
+    },
+    {
+      "id": "runtime.cli",
+      "name": "AZAZEL Command Router",
+      "kind": "runtime",
+      "status": "integrated",
+      "entrypoint": "terminal/azazel-cli.mjs",
+      "capabilities": [
+        "relay status",
+        "GAIA MCP requests",
+        "NEXUS replies",
+        "AZAZEL stdin",
+        "AI prompts",
+        "polyglot detection",
+        "source sync",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "library.device-sources",
+      "name": "Device Source Map",
+      "kind": "source-index",
+      "status": "integrated",
+      "manifest": "library/device-sources.json",
+      "capabilities": [
+        "MacBook",
+        "Termux",
+        "ChromeOS",
+        "Android TV",
+        "Windows"
+      ]
+    },
+    {
+      "id": "security.defense-swarm",
+      "name": "Defensive Swarm",
+      "kind": "security",
+      "status": "integrated",
+      "entrypoint": "security/defense-swarm.mjs",
+      "capabilities": [
+        "parallel host inventory",
+        "source sentinel",
+        "relay health",
+        "bounded private-LAN inventory"
+      ]
+    },
+    {
+      "id": "profile.windows",
+      "name": "Windows / PowerShell Profile",
+      "kind": "device-profile",
+      "status": "integrated",
+      "entrypoint": "profiles/windows.ps1"
     }
   ]
 }
