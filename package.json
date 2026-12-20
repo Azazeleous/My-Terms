@@ -37,6 +37,9 @@
       "library/**/*",
       "profiles/**/*",
       "security/**/*",
+      "scripts/**/*",
+      "completions/**/*",
+      "docs/**/*",
       "package.json"
     ],
     "mac": {
