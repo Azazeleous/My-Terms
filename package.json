@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node terminal/azazel-terminal.mjs",
-    "check": "node --check terminal/azazel-terminal.mjs && node --check bridge/gaia-device-agent.mjs && node --check bridge/nexus-device-agent.mjs && node --check bridge/stdio-client.mjs"
+    "check": "node --check terminal/azazel-terminal.mjs && node --check bridge/gaia-device-agent.mjs && node --check bridge/nexus-device-agent.mjs && node --check bridge/stdio-client.mjs && node scripts/check-hud.mjs"
   },
   "dependencies": {
     "ws": "^8.18.3"
