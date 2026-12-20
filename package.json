@@ -10,7 +10,7 @@
     "sync": "bash scripts/sync-sources.sh",
     "start": "electron .",
     "hud": "node terminal/azazel-terminal.mjs",
-    "check": "node --check electron/main.mjs && node --check electron/preload.mjs && node --check electron/ai-provider.mjs && node --check terminal/azazel-terminal.mjs && bash -n scripts/init.sh scripts/sync-sources.sh profiles/azazel.sh",
+    "check": "node --check electron/main.mjs && node --check electron/preload.mjs && node --check electron/ai-provider.mjs && node --check terminal/azazel-cli.mjs && node --check hud/electron-renderer.mjs && node --check security/defense-swarm.mjs && node --check terminal/azazel-terminal.mjs && bash -n scripts/init.sh scripts/sync-sources.sh profiles/azazel.sh",
     "postinstall": "electron-builder install-app-deps",
     "defense": "node security/defense-swarm.mjs"
   },
