@@ -13,6 +13,8 @@ chmod u+x "$ROOT"/scripts/*.sh "$ROOT"/profiles/*.sh
 ln -sfn "$ROOT/profiles/azazel.sh" "$AE/bin/azazel-profile"
 ln -sfn "$ROOT/scripts/sync-sources.sh" "$AE/bin/azazel-sync"
 ln -sfn "$ROOT/scripts/build-library-index.py" "$AE/bin/azazel-index"
+ln -sfn "$ROOT/scripts/sentinel.sh" "$AE/bin/azazel-sentinel"
+ln -sfn "$ROOT/scripts/install-tools.sh" "$AE/bin/azazel-tools"
 if [[ "${AZAZEL_INSTALL_DEPS:-1}" == 1 ]]; then npm install --prefix "$ROOT"; fi
 if [[ "${AZAZEL_INSTALL_SHELL_HOOK:-0}" == 1 ]]; then
  hook='[ -f "$HOME/Æ/profiles/azazel.sh" ] && source "$HOME/Æ/profiles/azazel.sh"'
