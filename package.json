@@ -1,0 +1,13 @@
+{
+  "name": "azazel-gaia-nexus-terminal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node terminal/azazel-terminal.mjs",
+    "check": "node --check terminal/azazel-terminal.mjs && node --check bridge/gaia-device-agent.mjs && node --check bridge/nexus-device-agent.mjs && node --check bridge/stdio-client.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}
