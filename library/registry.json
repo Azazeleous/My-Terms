@@ -1,0 +1,157 @@
+{
+  "schema": "AZAZEL-LIBRARY/1.0",
+  "profile": "AZAZEL",
+  "version": "0.1.0",
+  "motif": "Kali Linux Dragon / sovereign polyglot",
+  "modules": [
+    {
+      "id": "relay.gaia",
+      "name": "GAIA Device Relay",
+      "kind": "connection",
+      "status": "deployed",
+      "worker": "gaia-genesis-device-relay",
+      "endpoint": "https://gaia-genesis-device-relay.saytyarnornglorei.workers.dev",
+      "adapter": "bridge/gaia-device-agent.mjs",
+      "transport": "WebSocket device tunnel + authenticated MCP proxy",
+      "execution": "Configured local MCP upstream only"
+    },
+    {
+      "id": "relay.nexus",
+      "name": "NEXUS Penguin Relay",
+      "kind": "connection",
+      "status": "deployed",
+      "worker": "nexus-penguin-relay-v1",
+      "endpoint": "https://nexus-penguin-relay-v1.saytyarnornglorei.workers.dev",
+      "adapter": "bridge/nexus-device-agent.mjs",
+      "transport": "D1-backed HTTPS enrollment, inbox, ack, heartbeat, replies",
+      "execution": "disabled"
+    },
+    {
+      "id": "relay.azazel",
+      "name": "AZAZEL STDIO Relay",
+      "kind": "connection",
+      "status": "deployed",
+      "worker": "azazel-stdio-relay",
+      "endpoint": "https://azazel-stdio-relay.saytyarnornglorei.workers.dev",
+      "adapter": "bridge/stdio-client.mjs",
+      "transport": "Durable Object SQLite cursor-based stdin/stdout",
+      "execution": "disabled"
+    },
+    {
+      "id": "runtime.polyglot",
+      "name": "Polyglot Runtime Registry",
+      "kind": "runtime",
+      "status": "inventory",
+      "capabilities": [
+        "Bash",
+        "Python",
+        "Node.js",
+        "PHP",
+        "Clang",
+        "Rust",
+        "Go"
+      ],
+      "execution": "fixed version probes only"
+    },
+    {
+      "id": "kernel.ss-tdoc",
+      "name": "SS / TDOC",
+      "kind": "system",
+      "status": "documented",
+      "capabilities": [
+        "audit metadata",
+        "self-checking build conventions",
+        "activity ledger"
+      ]
+    },
+    {
+      "id": "kernel.adam",
+      "name": "ADAM Proof Gates",
+      "kind": "system",
+      "status": "documented",
+      "capabilities": [
+        "Observe",
+        "Propose",
+        "Validate",
+        "Promote"
+      ]
+    },
+    {
+      "id": "memory.azazel-ledger",
+      "name": "AZAZEL Diary Ledger",
+      "kind": "system",
+      "status": "documented",
+      "capabilities": [
+        "append-only history",
+        "hash seal",
+        "audit interface"
+      ]
+    },
+    {
+      "id": "interface.gaia-hud",
+      "name": "GAIA / AZAZEL HUD",
+      "kind": "interface",
+      "status": "integrated",
+      "capabilities": [
+        "library",
+        "relay health",
+        "local terminal"
+      ]
+    },
+    {
+      "id": "runtime.gemini-cli",
+      "name": "Gemini CLI",
+      "kind": "runtime",
+      "status": "external",
+      "capabilities": [
+        "external local AI CLI"
+      ]
+    },
+    {
+      "id": "pipeline.stagehand-llvm",
+      "name": "Stagehand + LLVM",
+      "kind": "toolchain",
+      "status": "documented",
+      "capabilities": [
+        "browser automation",
+        "native compilation pipeline"
+      ]
+    },
+    {
+      "id": "system.termux-api",
+      "name": "Termux API",
+      "kind": "device",
+      "status": "external",
+      "capabilities": [
+        "Android sensors and device APIs"
+      ]
+    },
+    {
+      "id": "system.mt2-xed",
+      "name": "MT2 + Xed",
+      "kind": "device",
+      "status": "external",
+      "capabilities": [
+        "Android file management and editing"
+      ]
+    },
+    {
+      "id": "system.omniaudio",
+      "name": "OMNIAUDIO",
+      "kind": "media",
+      "status": "documented",
+      "capabilities": [
+        "audio routing and processing"
+      ]
+    },
+    {
+      "id": "system.aether",
+      "name": "AETHER Vision",
+      "kind": "concept",
+      "status": "documented",
+      "capabilities": [
+        "harmonic synthesis and synchronization concepts"
+      ]
+    }
+  ]
+}
