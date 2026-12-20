@@ -10,9 +10,9 @@ command -v git >/dev/null || { echo "git required"; exit 2; }
 command -v python3 >/dev/null || { echo "python3 required"; exit 2; }
 command -v gh >/dev/null 2>&1 && gh auth setup-git >/dev/null 2>&1 || true
 TIER="${AZAZEL_SYNC_TIER:-core}"
+PROFILE="${AZAZEL_DEVICE_PROFILE:-generic}"
 while IFS='|' read -r repo branch tier; do
  [[ -z "$repo" ]] && continue
- [[ "$TIER" == all || "$tier" == core ]] || continue
  name="${repo##*/}"; dest="$ROOT/vendor/$name"; url="https://github.com/$repo.git"
  echo "[PULL] $repo"
  if [[ -d "$dest/.git" ]]; then
@@ -29,10 +29,15 @@ while IFS='|' read -r repo branch tier; do
   ln -sfn "$dest" "$AE/cloud/NexusDrive/$name"
   if [[ -d "$dest/automator-hundreds/scripts" ]]; then ln -sfn "$dest/automator-hundreds/scripts" "$AE/autonomous/scriptures"; fi
   echo "[LINK] $name @ $(git -C "$dest" rev-parse --short HEAD)"
-done < <(python3 - "$ROOT/library/source-manifest.json" <<'PY'
+done < <(python3 - "$ROOT/library/source-manifest.json" "$ROOT/library/device-sources.json" "$TIER" "$PROFILE" <<'PY'
 import json,sys
-for x in json.load(open(sys.argv[1]))["sources"]:
- print("|".join((x["repo"],x["branch"],x["tier"])))
+manifest=json.load(open(sys.argv[1]))
+device_map=json.load(open(sys.argv[2]))["profiles"]
+tier,profile=sys.argv[3],sys.argv[4]
+wanted=set(device_map.get(profile,[]))
+for x in manifest["sources"]:
+ include=x["tier"]=="core" or tier=="all" or (tier=="device" and x["repo"] in wanted)
+ if include: print("|".join((x["repo"],x["branch"],x["tier"])))
 PY
 )
 python3 "$ROOT/scripts/build-library-index.py"
