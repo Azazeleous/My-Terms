@@ -11,7 +11,8 @@
     "start": "electron .",
     "hud": "node terminal/azazel-terminal.mjs",
     "check": "node --check electron/main.mjs && node --check electron/preload.mjs && node --check electron/ai-provider.mjs && node --check terminal/azazel-terminal.mjs && bash -n scripts/init.sh scripts/sync-sources.sh profiles/azazel.sh",
-    "postinstall": "electron-builder install-app-deps"
+    "postinstall": "electron-builder install-app-deps",
+    "defense": "node security/defense-swarm.mjs"
   },
   "dependencies": {
     "ws": "^8.18.3",
