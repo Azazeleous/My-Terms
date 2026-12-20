@@ -4,8 +4,9 @@ import os from "node:os";
 import fs from "node:fs/promises";
 import path from "node:path";
 import {spawnSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
 import {askAI} from "../electron/ai-provider.mjs";
-const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),"..");
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const [command,...args]=process.argv.slice(2),text=args.join(" ");
 const urls={gaia:"https://gaia-genesis-device-relay.saytyarnornglorei.workers.dev",nexus:"https://nexus-penguin-relay-v1.saytyarnornglorei.workers.dev",azazel:"https://azazel-stdio-relay.saytyarnornglorei.workers.dev"};
 async function req(url,init){const r=await fetch(url,{...init,signal:AbortSignal.timeout(12000)});const d=await r.json();if(!r.ok)throw new Error(d.error||"HTTP "+r.status);return d;}
