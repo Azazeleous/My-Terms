@@ -1,7 +1,7 @@
 import {Terminal} from "../node_modules/@xterm/xterm/lib/xterm.mjs";
 import {FitAddon} from "../node_modules/@xterm/addon-fit/lib/addon-fit.mjs";
-const el=id=>document.getElementById(id),term=new Terminal({cursorBlink:true,fontSize:13,theme:{background:"#080d10",foreground:"#dce6df",cursor:"#ec6d39"}}),fit=new FitAddon();term.loadAddon(fit);term.open(el("xterm"));
-const host=await window.azazel.identity();el("host").textContent=host.platform.toUpperCase()+" / "+host.arch;
+const el=id=>document.getElementById(id),term=new Terminal({cursorBlink:true,screenReaderMode:true,fontSize:13,theme:{background:"#080d10",foreground:"#dce6df",cursor:"#ec6d39"}}),fit=new FitAddon();term.loadAddon(fit);term.open(el("xterm"));
+let voice=false;function announce(text){if(voice&&"speechSynthesis" in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(String(text).slice(0,1800)));}}\nel("voice").onclick=()=>{voice=!voice;el("voice").textContent=voice?"VOICE ON":"VOICE OFF";if(!voice&&"speechSynthesis" in window)speechSynthesis.cancel();};el("motion").onclick=()=>document.body.classList.toggle("reduced");\nconst host=await window.azazel.identity();el("host").textContent=host.platform.toUpperCase()+" / "+host.arch;
 const session=await window.azazel.startTerminal();el("termstate").textContent="LIVE "+session.id;
 window.azazel.onTerminalData(x=>{if(x.id===session.id)term.write(x.data);});window.azazel.onTerminalExit(x=>{if(x.id===session.id)term.writeln("\r\n[PTY EXIT] "+x.exitCode);});term.onData(x=>window.azazel.writeTerminal(session.id,x));
 function fitTerm(){fit.fit();window.azazel.resizeTerminal(session.id,term.cols,term.rows);}window.addEventListener("resize",fitTerm);setTimeout(fitTerm,250);
