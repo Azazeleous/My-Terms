@@ -1,1 +1,264 @@
-{"schema":"AZAZEL-SOURCE-MANIFEST/1.0","sources":[{"repo":"machackabook/scriptures","branch":"main","tier":"core","private":true,"role":"canonical catalog, device recipes, TDOC and automators"},{"repo":"machackabook/Acessibilities-Read-Screens","branch":"main","tier":"core","private":false,"role":"screen reader, speech synthesis and accessible terminal"},{"repo":"machackabook/Cryptics-Hyper-Terminal-OS","branch":"main","tier":"core","private":false,"role":"HyperTerminal, command fabric, AI and sentinel modules"},{"repo":"machackabook/Cryptic","branch":"main","tier":"extended","private":true,"role":"core runtime, bus and security contracts"},{"repo":"machackabook/ideal-enigma","branch":"main","tier":"extended","private":true,"role":"GAIA/NEXUS execution package and governance ledger"},{"repo":"machackabook/gaia-visualizer","branch":"main","tier":"extended","private":false,"role":"GAIA visualization and Atlas lineage"},{"repo":"machackabook/hamiltonian-incursion","branch":"main","tier":"extended","private":true,"role":"defensive continuity and sentinel workflows"},{"repo":"machackabook/living-bibliography-continuity-engine","branch":"main","tier":"extended","private":true,"role":"living bibliography and continuity index"},{"repo":"machackabook/The-Hive","branch":"main","tier":"extended","private":true,"role":"NEXUS agent registry"},{"repo":"machackabook/NEXUS-SENTINEL-LEDGER","branch":"main","tier":"extended","private":true,"role":"memory fabric and signed event ledger"},{"repo":"machackabook/nexus-repo-sync","branch":"main","tier":"extended","private":true,"role":"repository synchronization and automators"},{"repo":"machackabook/Sovereign-Operating-System","branch":"main","tier":"extended","private":true,"role":"polyglot runtime and native services"},{"repo":"machackabook/GAIASiris","branch":"main","tier":"extended","private":true,"role":"GAIA runtime and device integration"},{"repo":"machackabook/gemini-cli","branch":"main","tier":"extended","private":true,"role":"Gemini CLI integration"},{"repo":"machackabook/Xed-Editor","branch":"main","tier":"extended","private":true,"role":"Android editor integration"},{"repo":"machackabook/device-management","branch":"release","tier":"extended","private":true,"role":"device and sentinel management"},{"repo":"machackabook/termux-app","branch":"master","tier":"extended","private":true,"role":"Termux Android host profile"}]}
+{
+  "schema": "AZAZEL-SOURCE-MANIFEST/1.0",
+  "sources": [
+    {
+      "repo": "machackabook/scriptures",
+      "branch": "main",
+      "tier": "core",
+      "private": true,
+      "role": "canonical catalog, device recipes, TDOC and automators"
+    },
+    {
+      "repo": "machackabook/Acessibilities-Read-Screens",
+      "branch": "main",
+      "tier": "core",
+      "private": false,
+      "role": "screen reader, speech synthesis and accessible terminal"
+    },
+    {
+      "repo": "machackabook/Cryptics-Hyper-Terminal-OS",
+      "branch": "main",
+      "tier": "core",
+      "private": false,
+      "role": "HyperTerminal, command fabric, AI and sentinel modules"
+    },
+    {
+      "repo": "machackabook/Cryptic",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "core runtime, bus and security contracts"
+    },
+    {
+      "repo": "machackabook/ideal-enigma",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "GAIA/NEXUS execution package and governance ledger"
+    },
+    {
+      "repo": "machackabook/gaia-visualizer",
+      "branch": "main",
+      "tier": "extended",
+      "private": false,
+      "role": "GAIA visualization and Atlas lineage"
+    },
+    {
+      "repo": "machackabook/hamiltonian-incursion",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "defensive continuity and sentinel workflows"
+    },
+    {
+      "repo": "machackabook/living-bibliography-continuity-engine",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "living bibliography and continuity index"
+    },
+    {
+      "repo": "machackabook/The-Hive",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "NEXUS agent registry"
+    },
+    {
+      "repo": "machackabook/NEXUS-SENTINEL-LEDGER",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "memory fabric and signed event ledger"
+    },
+    {
+      "repo": "machackabook/nexus-repo-sync",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "repository synchronization and automators"
+    },
+    {
+      "repo": "machackabook/Sovereign-Operating-System",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "polyglot runtime and native services"
+    },
+    {
+      "repo": "machackabook/GAIASiris",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "GAIA runtime and device integration"
+    },
+    {
+      "repo": "machackabook/gemini-cli",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "Gemini CLI integration"
+    },
+    {
+      "repo": "machackabook/Xed-Editor",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "Android editor integration"
+    },
+    {
+      "repo": "machackabook/device-management",
+      "branch": "release",
+      "tier": "extended",
+      "private": true,
+      "role": "device and sentinel management"
+    },
+    {
+      "repo": "machackabook/termux-app",
+      "branch": "master",
+      "tier": "extended",
+      "private": true,
+      "role": "Termux Android host profile"
+    },
+    {
+      "repo": "machackabook/NEXUS",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "NEXUS core project"
+    },
+    {
+      "repo": "machackabook/Nexus_Core",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "NEXUS core runtime"
+    },
+    {
+      "repo": "machackabook/The-Nexus-Generation",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "Nexus generation system"
+    },
+    {
+      "repo": "machackabook/Gaia-The-Nexus-Generation",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "GAIA system"
+    },
+    {
+      "repo": "machackabook/Project-NexusCryptic",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "NEXUS/CRYPTIC project"
+    },
+    {
+      "repo": "machackabook/The-Project-of-",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "cross-project architecture"
+    },
+    {
+      "repo": "machackabook/The-NexusGemini-V1",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "Gemini/NEXUS integration"
+    },
+    {
+      "repo": "machackabook/Welcome-Sentience",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "sentience project"
+    },
+    {
+      "repo": "machackabook/ninechat-tails",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "Tailscale mesh and chat"
+    },
+    {
+      "repo": "machackabook/copyparty",
+      "branch": "hovudstraum",
+      "tier": "extended",
+      "private": true,
+      "role": "file transfer and sharing"
+    },
+    {
+      "repo": "machackabook/scrcpy",
+      "branch": "master",
+      "tier": "extended",
+      "private": true,
+      "role": "Android device display and control"
+    },
+    {
+      "repo": "machackabook/termux-tasker",
+      "branch": "master",
+      "tier": "extended",
+      "private": true,
+      "role": "Termux automation"
+    },
+    {
+      "repo": "machackabook/termux-packages",
+      "branch": "master",
+      "tier": "extended",
+      "private": true,
+      "role": "Termux package integration"
+    },
+    {
+      "repo": "machackabook/file-system-access",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "browser filesystem APIs"
+    },
+    {
+      "repo": "machackabook/playwright-mcp",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "browser automation MCP"
+    },
+    {
+      "repo": "machackabook/gissy",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "GitHub and app integration"
+    },
+    {
+      "repo": "machackabook/machackabook-nexus",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "NEXUS repository integration"
+    },
+    {
+      "repo": "machackabook/uniomni-singularity",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "unified system architecture"
+    },
+    {
+      "repo": "machackabook/Dds-",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "research and architecture"
+    },
+    {
+      "repo": "machackabook/Robok-Engine",
+      "branch": "main",
+      "tier": "extended",
+      "private": true,
+      "role": "robotics and execution engine"
+    }
+  ]
+}
