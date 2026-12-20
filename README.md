@@ -128,3 +128,17 @@ Cloudflare control-plane inventory and Worker bindings were inspected on 2026-12
 The Architect / Nexus / Cryptic News LLC · The Nexus Generation: GaiaSSoul · TDOC-10140 through TDOC-10143.
 
 CI: GitHub Actions workflow .github/workflows/azazel-check.yml runs the Node 22 syntax, HUD script, and registry checks on pushes and pull requests to main.
+
+
+## Native AZAZEL runtime
+
+- Initialize paths and pull source repositories: `bash scripts/init.sh`
+- Pull/update source repositories: `npm run sync`
+- Launch native Electron terminal: `npm start`
+- Run the Termux profile: `bash profiles/termux.sh`
+
+The source manifest pulls Scriptures, Acessibilities-Read-Screens and Cryptics-Hyper-Terminal-OS. The desktop host includes a native PTY, live AI provider adapter, four independent BrowserWindow pages, storage directory grants and live GAIA/NEXUS/AZAZEL relay telemetry. See `docs/SOURCE-INTEGRATION.md`.
+
+AI provider configuration: set `AZAZEL_AI_PROVIDER=openai` with `OPENAI_API_KEY`, or `AZAZEL_AI_PROVIDER=gemini` with `GEMINI_API_KEY`. Credentials remain in the host environment.
+
+Device profiles: `profiles/macbook.sh`, `profiles/termux.sh`, `profiles/chromeos.sh`, `profiles/android-tv.sh`.
