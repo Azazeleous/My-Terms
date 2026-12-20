@@ -1,0 +1,58 @@
+{
+  "schema": "AZAZEL-DEVICE-SOURCE-MAP/1.0",
+  "profiles": {
+    "macbook": [
+      "machackabook/Cryptic",
+      "machackabook/ideal-enigma",
+      "machackabook/gaia-visualizer",
+      "machackabook/The-Hive",
+      "machackabook/NEXUS-SENTINEL-LEDGER",
+      "machackabook/nexus-repo-sync",
+      "machackabook/gemini-cli",
+      "machackabook/Sovereign-Operating-System",
+      "machackabook/living-bibliography-continuity-engine",
+      "machackabook/hamiltonian-incursion"
+    ],
+    "termux": [
+      "machackabook/Xed-Editor",
+      "machackabook/device-management",
+      "machackabook/termux-app",
+      "machackabook/termux-tasker",
+      "machackabook/termux-packages",
+      "machackabook/copyparty",
+      "machackabook/scrcpy",
+      "machackabook/nexus-repo-sync",
+      "machackabook/GAIASiris",
+      "machackabook/NEXUS-SENTINEL-LEDGER"
+    ],
+    "chromeos": [
+      "machackabook/gemini-cli",
+      "machackabook/playwright-mcp",
+      "machackabook/file-system-access",
+      "machackabook/nexus-repo-sync",
+      "machackabook/Sovereign-Operating-System",
+      "machackabook/gaia-visualizer",
+      "machackabook/ideal-enigma"
+    ],
+    "android-tv": [
+      "machackabook/device-management",
+      "machackabook/termux-app",
+      "machackabook/scrcpy",
+      "machackabook/ninechat-tails",
+      "machackabook/termux-tasker",
+      "machackabook/copyparty",
+      "machackabook/NEXUS-SENTINEL-LEDGER",
+      "machackabook/GAIASiris"
+    ],
+    "windows": [
+      "machackabook/device-management",
+      "machackabook/NEXUS-SENTINEL-LEDGER",
+      "machackabook/hamiltonian-incursion",
+      "machackabook/nexus-repo-sync",
+      "machackabook/The-Hive",
+      "machackabook/ideal-enigma",
+      "machackabook/gemini-cli",
+      "machackabook/Sovereign-Operating-System"
+    ]
+  }
+}
