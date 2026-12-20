@@ -13,6 +13,10 @@ el("sync").onclick=()=>{term.writeln("\r\nRun npm run sync in this terminal to p
 let history=[];
 el("aiForm").onsubmit=async e=>{e.preventDefault();const prompt=el("aiPrompt").value.trim();if(!prompt)return;el("aiPrompt").value="";history.push({role:"user",text:prompt});el("aiLog").textContent+="\nYOU > "+prompt+"\nAZAZEL > requesting live provider…";try{const r=await window.azazel.askAI(prompt,history.slice(-12));history.push({role:"assistant",text:r.text});el("aiLog").textContent+="\nAZAZEL ["+r.provider+"/"+r.model+"] > "+r.text+"\n";}catch(err){el("aiLog").textContent+="\n[AI LINK] "+err.message+"\n";}};
 await library();
+async function relays(){try{const d=await window.azazel.relayStatus();el("relayCards").innerHTML=Object.entries(d).map(([k,v])=>"<div class='relay'><b>"+k.toUpperCase()+" RELAY</b><small>"+(v.reachable?"ONLINE":"OFFLINE")+" · HTTP "+(v.status||"—")+"</small><small>"+(v.data?.transport||v.data?.persistence||v.data?.service||v.error||"status endpoint")+"</small></div>").join("");}catch(e){el("relayCards").textContent=e.message;}}
+el("sendAzazel").onclick=async()=>{try{const v=await window.azazel.sendAzazel("stdin",el("relayMessage").value);term.writeln("\\r\\n[AZAZEL RELAY] accepted cursor "+v.cursor);}catch(e){term.writeln("\\r\\n[AZAZEL RELAY] "+e.message);}};
+el("sendNexus").onclick=async()=>{try{const v=await window.azazel.sendNexus(el("relayMessage").value);term.writeln("\\r\\n[NEXUS RELAY] "+(v.message_id||"accepted"));}catch(e){term.writeln("\\r\\n[NEXUS RELAY] "+e.message);}};
+await relays();setInterval(relays,15000);
 const c=el("field"),ctx=c.getContext("2d");let w=0,h=0,t=0,stars=[];
 function reset(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;stars=Array.from({length:Math.min(190,Math.floor(innerWidth/6))},()=>({x:Math.random()*w,y:Math.random()*h,z:Math.random()*2+.4,p:Math.random()*6.28}));}
 window.addEventListener("resize",reset);reset();
