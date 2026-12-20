@@ -1,7 +1,7 @@
 {
   "schema": "AZAZEL-LIBRARY/1.0",
   "profile": "AZAZEL",
-  "version": "0.1.0",
+  "version": "1.1.0",
   "motif": "Kali Linux Dragon / sovereign polyglot",
   "modules": [
     {
@@ -151,6 +151,118 @@
       "status": "documented",
       "capabilities": [
         "harmonic synthesis and synchronization concepts"
+      ]
+    },
+    {
+      "id": "runtime.electron",
+      "name": "AZAZEL Native Host",
+      "kind": "runtime",
+      "status": "integrated",
+      "transport": "Electron + node-pty + native BrowserWindow",
+      "capabilities": [
+        "local PTY stdin/stdout",
+        "four independent browser windows",
+        "OS directory grants",
+        "portable user state"
+      ],
+      "execution": "local user account"
+    },
+    {
+      "id": "runtime.ai",
+      "name": "Live AI Core",
+      "kind": "ai",
+      "status": "integrated",
+      "transport": "OpenAI Responses API or Gemini API",
+      "capabilities": [
+        "multi-turn prompt history",
+        "provider selection",
+        "host environment credentials"
+      ],
+      "execution": "live API requests"
+    },
+    {
+      "id": "library.scriptures",
+      "name": "Scriptures Source Catalog",
+      "kind": "source",
+      "status": "pull-on-init",
+      "repository": "https://github.com/machackabook/scriptures",
+      "path": "vendor/scriptures",
+      "capabilities": [
+        "project dependency map",
+        "device profiles",
+        "TDOC",
+        "automator library"
+      ]
+    },
+    {
+      "id": "library.accessibility",
+      "name": "Accessibility Terminal",
+      "kind": "source",
+      "status": "pull-on-init",
+      "repository": "https://github.com/machackabook/Acessibilities-Read-Screens",
+      "path": "vendor/Acessibilities-Read-Screens",
+      "capabilities": [
+        "screen reader overlay",
+        "live announcements",
+        "speech synthesis",
+        "high contrast"
+      ]
+    },
+    {
+      "id": "library.hyperterminal",
+      "name": "Cryptics HyperTerminal OS",
+      "kind": "source",
+      "status": "pull-on-init",
+      "repository": "https://github.com/machackabook/Cryptics-Hyper-Terminal-OS",
+      "path": "vendor/Cryptics-Hyper-Terminal-OS",
+      "capabilities": [
+        "command fabric",
+        "AI consensus",
+        "sentinel modules",
+        "dashboard"
+      ]
+    },
+    {
+      "id": "profile.macbook",
+      "name": "MacBook / iTerm2 Profile",
+      "kind": "device-profile",
+      "status": "integrated",
+      "entrypoint": "profiles/macbook.sh"
+    },
+    {
+      "id": "profile.termux",
+      "name": "Samsung / Termux Profile",
+      "kind": "device-profile",
+      "status": "integrated",
+      "entrypoint": "profiles/termux.sh"
+    },
+    {
+      "id": "profile.chromeos",
+      "name": "ChromeOS / Crostini Profile",
+      "kind": "device-profile",
+      "status": "integrated",
+      "entrypoint": "profiles/chromeos.sh"
+    },
+    {
+      "id": "profile.android-tv",
+      "name": "Android TV / Fire TV Profile",
+      "kind": "device-profile",
+      "status": "integrated",
+      "entrypoint": "profiles/android-tv.sh"
+    },
+    {
+      "id": "security.defense-suite",
+      "name": "MITRE Defensive Suite",
+      "kind": "security",
+      "status": "catalogued",
+      "manifest": "security/defense-suite.json",
+      "capabilities": [
+        "asset inventory",
+        "host hardening",
+        "malware triage",
+        "supply-chain scanning",
+        "code security",
+        "integrity verification"
       ]
     }
   ]
