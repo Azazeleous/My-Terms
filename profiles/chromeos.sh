@@ -2,5 +2,8 @@
 # [SS][tdoc-10159] ChromeOS Crostini / Linux profile.
 set -Eeuo pipefail
 ROOT="$(cd "$(dirname "$BASH_SOURCE")/.." && pwd)"
-export AZAZEL_ROOT="$ROOT" AZAZEL_DEVICE_PROFILE=chromeos
+export AZAZEL_ROOT="$ROOT" AZAZEL_DEVICE_PROFILE=chromeos AZAZEL_SYNC_TIER=device
 source "$ROOT/profiles/azazel.sh"
+
+AZAZEL_DEVICE_PROFILE=chromeos AZAZEL_SYNC_TIER=device bash "$ROOT/scripts/init.sh"
+npm --prefix "$ROOT" start
