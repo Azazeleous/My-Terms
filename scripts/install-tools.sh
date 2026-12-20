@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 defense=()
 if [[ "${AZAZEL_DEFENSE_TOOLS:-0}" == 1 ]]; then defense=(nmap yara clamav lynis); fi
-if command -v pkg >/dev/null 2>&1; then pkg install -y nodejs-lts git python openssh termux-api jq ripgrep "${defense[@]}"
+if command -v pkg >/dev/null 2>&1; then pkg install -y nodejs-lts git gh python openssh termux-api jq ripgrep "${defense[@]}"
 elif command -v brew >/dev/null 2>&1; then brew install node git python jq ripgrep "${defense[@]}"
 elif command -v apt-get >/dev/null 2>&1; then sudo apt-get update && sudo apt-get install -y nodejs npm git curl jq ripgrep python3 "${defense[@]}"
 elif command -v dnf >/dev/null 2>&1; then sudo dnf install -y nodejs npm git curl jq ripgrep python3 "${defense[@]}"
