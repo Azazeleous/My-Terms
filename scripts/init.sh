@@ -10,6 +10,8 @@ command -v node >/dev/null && command -v npm >/dev/null || { echo "Node.js and n
 node -e 'if(Number(process.versions.node.split(".")[0])<22)process.exit(2)' || { echo "Node.js 22+ required"; exit 2; }
 bash "$ROOT/scripts/sync-sources.sh"
 chmod u+x "$ROOT"/scripts/*.sh "$ROOT"/profiles/*.sh
+mkdir -p "$AE/profiles"
+ln -sfn "$ROOT/profiles/azazel.sh" "$AE/profiles/azazel.sh"
 ln -sfn "$ROOT/profiles/azazel.sh" "$AE/bin/azazel-profile"
 ln -sfn "$ROOT/terminal/azazel-cli.mjs" "$AE/bin/azazel"
 ln -sfn "$ROOT/terminal/azazel-terminal.mjs" "$AE/bin/azazel-hud"
