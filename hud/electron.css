@@ -5,3 +5,5 @@
 #relayCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px}.relay{border:1px solid var(--line);padding:12px;background:#11191d;border-radius:5px}.relay b{color:var(--gold)}.relay small{display:block;color:var(--muted);margin-top:5px}.relaySend{display:flex;gap:8px;padding:12px}.relaySend input{flex:1;min-width:100px;background:#070a0c;color:var(--text);border:1px solid var(--line);padding:10px;font:12px 'Share Tech Mono'}@media(max-width:900px){#relayCards{grid-template-columns:1fr}.relaySend{flex-wrap:wrap}}
 
 body.reduced #field{opacity:.12}body.reduced *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+
+body.contrast{--bg:#000;--panel:#000;--line:#fff;--gold:#ffdf00;--ember:#ff8c00;--cyan:#00ffff;--text:#fff;--muted:#eee}body.contrast .view,body.contrast header,body.contrast .relay,body.contrast .module{background:#000!important;border-color:#fff!important}
