@@ -22,7 +22,7 @@ while IFS='|' read -r repo branch tier; do
  else
   git clone --filter=blob:none --depth 1 --branch "$branch" "$url" "$dest" || { echo "[WARN] pull skipped: $repo (check private-repo auth)"; continue; }
  fi
- find "$dest" -type f \( -name '*.sh' -o -name '*.bash' -o -name '*.fish' -o -name '*.py' \) -print0 | while IFS= read -r -d '' f; do
+ find "$dest" -type f \( -name '*.sh' -o -name '*.bash' -o -name '*.fish' -o -name '*.py' -o -name '*.js' -o -name '*.mjs' \) -print0 | while IFS= read -r -d '' f; do
   head -n 1 "$f" | grep -q '^#!' && chmod u+x "$f" || true
  done
  mkdir -p "$AE/cloud/NexusDrive" "$AE/autonomous"
