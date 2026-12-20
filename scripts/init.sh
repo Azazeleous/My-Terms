@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# [SS][tdoc-10155] Runtime init: paths, sources, chmod, links and dependencies.
+set -Eeuo pipefail
+ROOT="$(cd "$(dirname "$BASH_SOURCE")/.." && pwd)"
+AE="${AE:-$HOME/Æ}"
+mkdir -p "$AE"/{bin,autonomous,logs,downloads,system,docs,tmp,cloud/NexusDrive} "$HOME/.config/azazel"
+export AE AZAZEL_ROOT="$ROOT"
+export PATH="$AE/bin:$AE/autonomous:$ROOT/node_modules/.bin:$PATH"
+command -v node >/dev/null && command -v npm >/dev/null || { echo "Node.js and npm required"; exit 2; }
+node -e 'if(Number(process.versions.node.split(".")[0])<22)process.exit(2)' || { echo "Node.js 22+ required"; exit 2; }
+bash "$ROOT/scripts/sync-sources.sh"
+chmod u+x "$ROOT"/scripts/*.sh "$ROOT"/profiles/*.sh
+ln -sfn "$ROOT/profiles/azazel.sh" "$AE/bin/azazel-profile"
+ln -sfn "$ROOT/scripts/sync-sources.sh" "$AE/bin/azazel-sync"
+ln -sfn "$ROOT/scripts/build-library-index.py" "$AE/bin/azazel-index"
+if [[ "${AZAZEL_INSTALL_DEPS:-1}" == 1 ]]; then npm install --prefix "$ROOT"; fi
+if [[ "${AZAZEL_INSTALL_SHELL_HOOK:-0}" == 1 ]]; then
+ hook='[ -f "$HOME/Æ/profiles/azazel.sh" ] && source "$HOME/Æ/profiles/azazel.sh"'
+ for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do touch "$rc"; grep -Fqx "$hook" "$rc" || printf '\\n%s\\n' "$hook" >> "$rc"; done
+fi
+echo "[AZAZEL§] initialized. Run: source $ROOT/profiles/azazel.sh"
