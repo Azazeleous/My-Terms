@@ -11,7 +11,8 @@ command -v python3 >/dev/null || { echo "python3 required"; exit 2; }
 command -v gh >/dev/null 2>&1 && gh auth setup-git >/dev/null 2>&1 || true
 TIER="${AZAZEL_SYNC_TIER:-core}"
 PROFILE="${AZAZEL_DEVICE_PROFILE:-generic}"
-while IFS='|' read -r repo branch tier; do
+link_managed(){ local source="$1" target="$2"; if [[ -L "$target" || ! -e "$target" ]]; then ln -sfn "$source" "$target"; else echo "[KEEP] existing user path: $target"; fi; }
+while IFS="|" read -r repo branch tier; do
  [[ -z "$repo" ]] && continue
  name="${repo##*/}"; dest="$ROOT/vendor/$name"; url="https://github.com/$repo.git"
  echo "[PULL] $repo"
@@ -26,8 +27,8 @@ while IFS='|' read -r repo branch tier; do
   head -n 1 "$f" | grep -q '^#!' && chmod u+x "$f" || true
  done
  mkdir -p "$AE/cloud/NexusDrive" "$AE/autonomous"
-  ln -sfn "$dest" "$AE/cloud/NexusDrive/$name"
-  if [[ -d "$dest/automator-hundreds/scripts" ]]; then ln -sfn "$dest/automator-hundreds/scripts" "$AE/autonomous/scriptures"; fi
+  link_managed "$dest" "$AE/cloud/NexusDrive/$name"
+  if [[ -d "$dest/automator-hundreds/scripts" ]]; then link_managed "$dest/automator-hundreds/scripts" "$AE/autonomous/scriptures"; fi
   echo "[LINK] $name @ $(git -C "$dest" rev-parse --short HEAD)"
 done < <(python3 - "$ROOT/library/source-manifest.json" "$ROOT/library/device-sources.json" "$TIER" "$PROFILE" <<'PY'
 import json,sys
