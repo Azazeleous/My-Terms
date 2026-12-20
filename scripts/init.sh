@@ -15,7 +15,10 @@ ln -sfn "$ROOT/scripts/sync-sources.sh" "$AE/bin/azazel-sync"
 ln -sfn "$ROOT/scripts/build-library-index.py" "$AE/bin/azazel-index"
 ln -sfn "$ROOT/scripts/sentinel.sh" "$AE/bin/azazel-sentinel"
 ln -sfn "$ROOT/scripts/install-tools.sh" "$AE/bin/azazel-tools"
-if [[ "${AZAZEL_INSTALL_DEPS:-1}" == 1 ]]; then npm install --prefix "$ROOT"; fi
+mkdir -p "$HOME/.local/share/zsh/site-functions" "$HOME/.local/share/fish/vendor_completions.d"
+ln -sfn "$ROOT/completions/_azazel" "$HOME/.local/share/zsh/site-functions/_azazel"
+ln -sfn "$ROOT/completions/azazel.fish" "$HOME/.local/share/fish/vendor_completions.d/azazel.fish"
+if [[ "${AZAZEL_DEVICE_PROFILE:-desktop}" != termux && "${AZAZEL_INSTALL_DEPS:-1}" == 1 ]]; then npm install --prefix "$ROOT"; fi
 if [[ "${AZAZEL_INSTALL_SHELL_HOOK:-0}" == 1 ]]; then
  hook='[ -f "$HOME/Æ/profiles/azazel.sh" ] && source "$HOME/Æ/profiles/azazel.sh"'
  for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do touch "$rc"; grep -Fqx "$hook" "$rc" || printf '\\n%s\\n' "$hook" >> "$rc"; done
