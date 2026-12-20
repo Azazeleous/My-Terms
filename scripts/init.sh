@@ -11,6 +11,8 @@ node -e 'if(Number(process.versions.node.split(".")[0])<22)process.exit(2)' || {
 bash "$ROOT/scripts/sync-sources.sh"
 chmod u+x "$ROOT"/scripts/*.sh "$ROOT"/profiles/*.sh
 ln -sfn "$ROOT/profiles/azazel.sh" "$AE/bin/azazel-profile"
+ln -sfn "$ROOT/terminal/azazel-cli.mjs" "$AE/bin/azazel"
+ln -sfn "$ROOT/terminal/azazel-terminal.mjs" "$AE/bin/azazel-hud"
 ln -sfn "$ROOT/scripts/sync-sources.sh" "$AE/bin/azazel-sync"
 ln -sfn "$ROOT/scripts/build-library-index.py" "$AE/bin/azazel-index"
 ln -sfn "$ROOT/scripts/sentinel.sh" "$AE/bin/azazel-sentinel"
