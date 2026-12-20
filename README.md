@@ -142,3 +142,12 @@ The source manifest pulls Scriptures, Acessibilities-Read-Screens and Cryptics-H
 AI provider configuration: set `AZAZEL_AI_PROVIDER=openai` with `OPENAI_API_KEY`, or `AZAZEL_AI_PROVIDER=gemini` with `GEMINI_API_KEY`. Credentials remain in the host environment.
 
 Device profiles: `profiles/macbook.sh`, `profiles/termux.sh`, `profiles/chromeos.sh`, `profiles/android-tv.sh`.
+
+
+## Device-specific source pulls
+
+The runtime selects source repositories from `library/device-sources.json` using `AZAZEL_DEVICE_PROFILE`. It pulls the three core sources plus the device's project set. To pull the full manifest, run `AZAZEL_SYNC_TIER=all npm run sync`. Private repositories require `gh auth login` on the device.
+
+Commands: `azazel status`, `azazel library`, `azazel polyglot`, `azazel sync`, `azazel sentinel`, `azazel ai <prompt>`, `azazel gaia <JSON-RPC>`, `azazel nexus <message>`, `azazel <message>` (AZAZEL stdin).
+
+MacBook: `bash profiles/macbook.sh` · Samsung: `bash profiles/termux.sh` · ChromeOS: `bash profiles/chromeos.sh` · Android TV: `bash profiles/android-tv.sh` · Windows: `powershell -ExecutionPolicy Bypass -File profiles/windows.ps1`.
